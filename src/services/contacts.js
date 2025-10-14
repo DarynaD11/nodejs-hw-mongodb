@@ -16,7 +16,7 @@ export const createContact = async (payload) => {
 };
 
 export const updateContact = async (contactId, payload, options = {}) => {
-  const rawResult = await Contact.findOneAndUpdate(
+  const rawResult = await Contact.findByIdAndUpdate(
     { _id: contactId },
     payload,
     {
@@ -35,7 +35,7 @@ export const updateContact = async (contactId, payload, options = {}) => {
 };
 
 export const deleteContact = async (contactId) => {
-  const contact = await Contact.findOneAndDelete({
+  const contact = await Contact.findByIdAndDelete({
     _id: contactId,
   });
 
