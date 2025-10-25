@@ -1,18 +1,18 @@
 tags:
-  - Contacts
+- Contacts
 summary: Update contact
 operationId: updateContact
 description: 'Partially update contact data or upload a new photo. All fields in the body are optional.'
 security:
-  - bearerAuth: []
+- bearerAuth: []
 parameters:
-  - in: path
-    name: contactId
-    required: true
-    schema:
-      type: string
-    description: 'The ID of the contact to update'
-    example: '68fcb9c970a8ead808023f82'
+- in: path
+  name: contactId
+  required: true
+  schema:
+    type: string
+  description: 'The ID of the contact to update'
+  example: '68fcb9c970a8ead808023f82'
 requestBody:
   required: true
   content:
@@ -34,7 +34,7 @@ requestBody:
             example: false
           contactType:
             type: string
-            enum: ['work', 'home', 'personal']
+            enum: [ 'work', 'home', 'personal' ]
             example: 'work'
           photo:
             type: string
@@ -56,10 +56,9 @@ responses:
               example: 'Successfully patched a contact!'
             data:
               $ref: '../../../components/schemas/contact.yaml'
-  '400':
-      $ref: ../../../components/responses/400.yaml
+
   '401':
-      $ref: '../../../components/responses/401.yaml'
+    $ref: '../../../components/responses/401.yaml'
   '404':
     description: 'Contact not found'
     content:
@@ -86,4 +85,4 @@ responses:
                   type: string
                   example: 'Contact not found'
   '500':
-      $ref: '../../../components/responses/500.yaml'
+    $ref: '../../../components/responses/500.yaml'
