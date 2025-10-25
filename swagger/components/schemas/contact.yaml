@@ -1,0 +1,51 @@
+type: object
+required:
+  - _id
+  - name
+  - phoneNumber
+  - contactType
+  - userId
+  - createdAt
+  - updatedAt
+properties:
+  _id:
+    description: "Contact's id"
+    type: string
+    example: 68e64592792b2e2609f9ffd5
+  name:
+    description: "Contact's name"
+    type: string
+    example: 'Yulia Shevchenko'
+  phoneNumber:
+    description: "Contact's phone number"
+    type: string
+    example: '+380000000001'
+  contactType:
+    description: "Contact's type"
+    type: string
+    enum: ['work', 'home', 'personal']
+    example: personal
+  email:
+    description: "Contact's email"
+    type: string
+    example: 'oleh1@example.com'
+  isFavourite:
+    description: 'Whether the contact is in the favorites list'
+    type: boolean
+    example: false
+  userId:
+    description: "Contact's user id"
+    type: string
+    example: 68f8969e106d0713ee59ca25
+  photo:
+    description: "Link to contact's photo"
+    type: string
+    example: https://res.cloudinary.com/duqvtw2mj/image/upload/v1761240441/hyejoiavduq4yjxn2138.jpg
+  createdAt:
+    type: string
+    format: date-time
+    example: '2024-05-08T16:12:14.954151'
+  updatedAt:
+    type: string
+    format: date-time
+    example: '2024-05-08T16:12:14.954158'
